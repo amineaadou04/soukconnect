@@ -31,3 +31,13 @@ class CodePromo:
             raise CodePromoInvalide("Montant minimum non atteint.")
         montant = sous_total * Decimal(self.pourcentage) / Decimal("100")
         return arrondir(montant)
+
+
+class RemiseCodePromo:
+    def __init__(self, code_promo: CodePromo, aujourd_hui: date) -> None:
+        self.code_promo = code_promo
+        self.aujourd_hui = aujourd_hui
+
+    def appliquer(self, montant: Decimal) -> Decimal:
+        remise = self.code_promo.remise(montant, self.aujourd_hui)
+        return montant - remise
