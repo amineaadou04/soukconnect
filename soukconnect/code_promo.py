@@ -1,7 +1,9 @@
 import re
 from dataclasses import dataclass
+from datetime import date
 from decimal import Decimal
 
+from soukconnect.exceptions import CodePromoInvalide
 from soukconnect.outils import arrondir
 
 _FORMAT_CODE = re.compile(r"^[A-Z0-9]{4,20}$")
@@ -11,6 +13,7 @@ _FORMAT_CODE = re.compile(r"^[A-Z0-9]{4,20}$")
 class CodePromo:
     code: str
     pourcentage: int
+    expire_le: date | None = None
 
     def __post_init__(self) -> None:
         code_normalise = self.code.strip().upper()
@@ -20,6 +23,8 @@ class CodePromo:
             raise ValueError("Pourcentage hors limites.")
         object.__setattr__(self, "code", code_normalise)
 
-    def remise(self, sous_total: Decimal, aujourd_hui) -> Decimal:
+    def remise(self, sous_total: Decimal, aujourd_hui: date) -> Decimal:
+        if self.expire_le is not None and aujourd_hui > self.expire_le:
+            raise CodePromoInvalide("Code promo expiré.")
         montant = sous_total * Decimal(self.pourcentage) / Decimal("100")
         return arrondir(montant)
