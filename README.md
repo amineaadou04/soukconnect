@@ -47,3 +47,18 @@ IA.md          journal d'utilisation de l'IA
 - [ ] TP6 · Tests et qualité
 - [ ] TP7 · Travail collaboratif
 - [ ] TP8 · API web et volet IA
+
+## TP6 — SonarQube Cloud & Qualité
+
+- **Quality Gate :** Passed (Overall Code)
+- **Fiabilité (Reliability) :** Note C (1 issue Medium)
+- **Sécurité (Security) :** Note A (0 issues)
+- **Security Hotspots :** Note A (0 hotspots)
+- **Maintenabilité (Maintainability) :** Note A (0 issues)
+- **Couverture (Coverage) :** 92.9%
+- **Duplications :** 0.0%
+
+![SonarQube Overview & Security](docs/sonar-overview-security.png)
+![SonarQube Security Hotspots](docs/sonar-security-hotspots.png)
+![SonarQube Reliability](docs/sonar-reliability.png)
+![SonarQube Maintainability](docs/sonar-maintainability.png)
