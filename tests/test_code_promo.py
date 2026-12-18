@@ -67,4 +67,3 @@ def test_la_commande_accepte_un_code_promo_comme_politique_de_remise(youssef, hu
     remise = RemiseCodePromo(CodePromo("BIENVENUE", 10), AUJOURD_HUI)
     commande = Commande.depuis_panier(panier, remise=remise)
     assert commande.sous_total() == Decimal("269.82")
-

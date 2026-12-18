@@ -32,9 +32,10 @@ class PanierVide(ErreurSoukConnect):
 class TransitionInterdite(ErreurSoukConnect):
     """Le statut actuel de la commande n'autorise pas cette action."""
 
+
 class PaiementRefuse(ErreurSoukConnect):
     """Levée lorsqu'un paiement est refusé."""
 
+
 class CodePromoInvalide(ErreurSoukConnect):
     """Levée lorsqu'un code promo est expiré ou non éligible."""
-

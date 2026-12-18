@@ -115,9 +115,7 @@ class PaiementLivraison(MoyenPaiement):
         self._verifier_montant(montant)
         if montant > self.PLAFOND:
             raise PaiementRefuse("Paiement à la livraison refusé : plafond dépassé")
-        return RecuPaiement(
-            self.libelle, montant, "À encaisser par le livreur", encaisse=False
-        )
+        return RecuPaiement(self.libelle, montant, "À encaisser par le livreur", encaisse=False)
 
 
 class PaiementMobile(MoyenPaiement):
