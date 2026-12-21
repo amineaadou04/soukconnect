@@ -66,6 +66,4 @@ IA.md          journal d'utilisation de l'IA
 ## Fonctionnalités
 
 - US-33 · Recherche par mots-clés, sans accents ni majuscules
-## Fonctionnalités
-
 - US-34 · Liste de favoris (50 produits au plus)
